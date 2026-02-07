@@ -1,0 +1,6 @@
+<!ENTITY coscripter.label "Coscripter">
+<!ENTITY coscripterMenuItem.accesskey "c">
+<!ENTITY coscripterMenuItem.accesskeylabel "Ctrl+Alt+C">
+<!ENTITY toggleCoscripterSidebar "Toggle Coscripter sidebar">
+<!ENTITY extractScript "Import instructions into Coscripter">
+<!ENTITY clipNode "Clip content into Coscript"> <!-- make sure this is the same as 'clipNode' in coscripter-sidebar.properties-->

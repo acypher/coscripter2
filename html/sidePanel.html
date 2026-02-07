@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang: "en">
+
+<head>
+    <meta charset: "UTF-8">
+    <meta name: "viewport" content: "width: device-width, initial-scale: 1.0">
+    <title>Coscripter SidePanel</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: cadetblue;
+            position: 'fixed';
+            top: '0';
+            left: '0';
+            height: '100%';
+            z-index: '10000';
+            overflow-x: 'hidden';
+            transition: '0.5s';
+        }
+
+        h1 {
+            font-size: 18px;
+            text-align: center;
+            color: rgb(109, 47, 255);
+        }
+
+        p {
+            padding: 10px;
+            color: red;
+        }
+
+        textarea {
+            resize: none;
+            margin-left: 20px;
+            margin-right: 30px;
+            width: 90%;
+        }
+
+        .gradientStyle {
+            display: flex;
+            align-items: center;
+            font-family: inherit;
+            font-weight: 500;
+            font-size: 16px;
+            padding: 0.7em 1.4em 0.7em 1.1em;
+            color: white;
+            background: #ad5389;
+            background: linear-gradient(0deg, rgba(250, 250, 250, 1) 0%, rgba(10, 10, 10, 1) 100%);
+            border: none;
+            box-shadow: 0 0.7em 1.5em -0.5em #14a73e98;
+            letter-spacing: 0.05em;
+            border-radius: 20em;
+            cursor: pointer;
+            user-select: none;
+            -webkit-user-select: none;
+            touch-action: manipulation;
+        }
+
+        .gradientStyle:hover {
+            box-shadow: 0 0.5em 1.5em -0.5em white;
+        }
+
+        .gradientStyle:active {
+            box-shadow: 0 0.3em 1em -0.5em gray;
+        }
+
+        #runButton {
+            background-color: green;
+            /* dull red */
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+
+        .bright-red {
+            background-color: #ff0000;
+        }
+
+        .vbox {
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+        }
+
+        .toolbar {
+            display: flex;
+            align-items: baseline;
+            gap: 10px;
+            /* Space between toolbar buttons */
+            flex-wrap: wrap;
+            /* Allow buttons to wrap if needed */
+        }
+
+        .toolbar-button {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            border: none;
+            background: none;
+            padding: 5px;
+            cursor: pointer;
+        }
+
+        .toolbar-button img {
+            width: 20px;
+            height: 20px;
+        }
+
+        .toolbar-button span {
+            margin-top: 2px;
+            font-size: 12px;
+        }
+
+        .separator {
+            width: 1px;
+            background-color: #ccc;
+            height: 100%;
+        }
+
+        .toolbarspring {
+            flex-grow: 1;
+            /* Pushes the home button to the right */
+        }
+
+        .status {
+            margin-top: 10px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        [hidden] {
+            display: none;
+        }
+    </style>
+    <link rel="stylesheet" href="../css/coscripter-editor-richtextbox.css">
+    <link rel="stylesheet" href="../css/coscripter-editor.css">
+</head>
+
+<body>
+    <h1>Coscripter</h1>
+
+    <button id="myTryitButton" name="TryIt">Try It</button>
+
+    <!-- Menu buttons -->
+    <div class="vbox">
+        <div id="procedure-toolbar" class="toolbar">
+            <button id="new" class="toolbar-button" title="Create a new script" accesskey="n">
+                <img src="../images/new.gif" alt="New script">
+                <span>New</span>
+            </button>
+            <button id="record" class="toolbar-button" title="Record your web actions" accesskey="e" hidden="true">
+                <img src="../images/record-grey.gif" alt="Record">
+                <span>Record</span>
+            </button>
+            <div id="recordSeparator" class="separator"></div>
+
+            <button id="step" class="toolbar-button" title="Execute the next step" accesskey="s" hidden="">
+                <img src="../images/step.gif" alt="Step">
+                <span>Step</span>
+            </button>
+            <button id="run" class="toolbar-button" title="Run all steps" accesskey="r" hidden="true">
+                <img src="../images/run.gif" alt="Run All">
+                <span>Run</span>
+            </button>
+            <button id="stop" class="toolbar-button" title="Stop running" accesskey="p">
+                <img src="../images/stop.gif" alt="Stop">
+                <span>Stop</span>
+            </button>
+            <div id="stepSeparator" class="separator"></div>
+
+            <button id="save" class="toolbar-button" title="Save a script" accesskey="v" hidden="">
+                <img src="../images/save-wiki.gif" alt="Save">
+                <span>Save</span>
+            </button>
+            <div class="toolbarspring"></div>
+
+            <button id="home" class="toolbar-button" title="Display welcome page" accesskey="m">
+                <img src="../images/feathers-button.gif" alt="Display welcome page">
+                <span>Home</span>
+            </button>
+        </div>
+
+        <label id="statusLabel" class="status" style="color: black;">Welcome to Coscripter</label>
+
+    </div>
+
+    <!-- Script Area -->
+    <div id="scriptArea" style="display: flex; flex-direction: column; flex: 20;">
+        <iframe id="localWelcomePage" style="flex: 10; display: none;" src="coscripter-welcome-local.html">
+        </iframe>
+        <div id="savePanel" style="background-color: #DDDDDD; display: flex; flex-direction: column;">
+            <div style="height: 1px;"></div>
+            <div style="display: flex; align-items: center;">
+                <textarea id="procedureTitle" rows="1" style="flex: 1; resize: none;" wrap="soft">
+                </textarea>
+            </div>
+        </div>
+        <div id="scriptTitlesArea">
+        </div>
+        <!-- Editor -->
+        <div class="public_script" id="procedureInteractorMainBody">
+            <div class="procedureInteractorBody" id="procedureInteractorBody">
+                <div id="procedureInteractor" style="flex: 10;  flex-direction: column;"> <!-- display: none;-->
+                </div>
+            </div>
+        </div>
+        <div>
+            <div>
+                <button id="procedurePrivate" style="min-width: 2px; display: none;" title="&checkbox.private.tip;"
+                    onclick="togglePrivate()">
+                    <img src="../images/unlock.gif" alt="Private">
+                </button>
+                <button id="toWiki" style="min-width: 2px; display: none;" title="&button.towiki.tip;" onclick="viewScriptInWiki()">
+                    <img src="../images/to-wiki.gif" alt="To Wiki">
+                </button>
+            </div>
+            <div style="height: 1px;"></div>
+        </div>
+
+        <iframe id="procedureInteractorBrowser" style="flex: 10; display: none;" src="content-interactor.html"> <!-- display: block; -->
+            <div id="edittip" style="background-color: #33DD00; display: none;">
+                <label>"Click on a line to edit script"</label>
+            </div>
+        </iframe>
+    </div>
+
+    <!-- unSavedDialog -->
+    <dialog id="unSavedDialog">
+        <p id="unSavedDialogMessage">UnSaved. Want to save?</p>
+        <button id="closeUnSavedDialog">Close</button>
+    </dialog>
+
+    <script src='../scripts/utilsPanel.js'></script>
+    <script src='../scripts/labelerPanel.js'></script>
+    <script src='../scripts/parser.js'></script>
+    <script src='../scripts/compiler.js'></script>
+    <script src='../scripts/saveAndLoad.js'></script>
+    <script src='../scripts/previewer.js'></script>
+    <script src='../scripts/editor.js'></script>
+    <script src='../scripts/commandPanel.js'></script>
+    <script src='../scripts/commandProcessor.js'></script>
+    <script src='../scripts/execEnvPanel.js'></script>
+    <script src='../scripts/sidePanel.js'></script>
+    <script src='../scripts/runnerPanel.js'></script>
+
+</body>
+
+</html>

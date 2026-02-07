@@ -1,0 +1,27 @@
+function createHtmlPage(entries) {
+    // Find the target container by ID
+    const container = document.getElementById('scriptArea');
+
+    if (!container) {
+        console.error("Container with ID 'scriptArea' not found.");
+        return;
+    }
+
+    // Clear any existing content in the container
+    container.innerHTML = '';
+
+    // Loop through entries and create individual lines
+    entries.forEach(entry => {
+        const line = document.createElement('div');
+        line.textContent = entry.title;
+        line.style.cursor = 'pointer';
+
+        // Add click event listener to show the UUID
+        line.addEventListener('click', () => {
+            alert(`UUID: ${entry.uuid}`);
+        });
+
+        // Add the line to the container
+        container.appendChild(line);
+    });
+}
